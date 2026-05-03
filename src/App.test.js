@@ -1,8 +1,15 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
 
-test('renders learn react link', () => {
+test('toggles the profile card', async () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  const toggleButton = screen.getByRole('button', { name: /show profile/i });
+  expect(screen.queryByText(/Ada Lovelace/i)).not.toBeInTheDocument();
+
+  await userEvent.click(toggleButton);
+
+  expect(screen.getByText(/Ada Lovelace/i)).toBeInTheDocument();
+  expect(screen.getByText(/Computer Science Pioneer/i)).toBeInTheDocument();
 });
